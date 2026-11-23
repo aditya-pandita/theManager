@@ -6,6 +6,7 @@ import { ProcessButton } from './ProcessButton';
 import { CommentList } from './CommentList';
 import { CommentInput } from './CommentInput';
 import { UserStoryTab } from './UserStoryTab';
+import { DetailsTab } from './DetailsTab';
 import { ReasoningTab } from '../reasoning/ReasoningTab';
 import { PipelinePanel } from '../agents/PipelinePanel';
 import { TestResultsPanel } from '../testing/TestResultsPanel';
@@ -15,10 +16,10 @@ import { api } from '../../api/client';
 import { useAuthStore } from '../../stores/auth-store';
 import type { Ticket, Status } from '../../types';
 
-type TabId = 'story' | 'diff' | 'reasoning' | 'comments' | 'pipeline' | 'tests' | 'chat' | 'activity';
+type TabId = 'details' | 'story' | 'diff' | 'reasoning' | 'comments' | 'pipeline' | 'tests' | 'chat' | 'activity';
 
 export function TicketDetail({ ticket, onClose, onMove, onRefresh }: { ticket: Ticket; onClose: () => void; onMove: (id: string, status: Status) => void; onRefresh: () => void }) {
-  const [tab, setTab] = useState<TabId>('story');
+  const [tab, setTab] = useState<TabId>('details');
   const { user } = useAuthStore();
 
   const handleSendComment = async (text: string) => {
@@ -38,6 +39,7 @@ export function TicketDetail({ ticket, onClose, onMove, onRefresh }: { ticket: T
         <TicketHeader ticket={ticket} onClose={onClose} onMove={(id, s) => { onMove(id, s); onClose(); }} onRefresh={onRefresh} />
         <TabBar activeTab={tab} onTabChange={(t) => { const next = t as TabId; if (next === 'reasoning' && tab !== 'reasoning') onRefresh(); setTab(next); }} commentCount={ticket.comments?.length ?? 0} />
         <div style={{ flex: 1, overflow: 'auto', padding: '24px', background: '#f8fafc', borderRadius: '0 0 16px 16px' }}>
+          {tab === 'details'  && <DetailsTab description={ticket.description} />}
           {tab === 'story'    && <UserStoryTab ticketId={ticket.id} initial={ticket.userStory} />}
           {tab === 'pipeline' && <PipelinePanel ticketId={ticket.id} onPipelineComplete={() => { onRefresh(); setTab('reasoning'); }} />}
           {tab === 'chat'     && <ChatPanel ticketId={ticket.id} />}
