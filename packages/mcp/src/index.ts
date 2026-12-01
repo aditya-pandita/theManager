@@ -21,6 +21,7 @@ import { registerAnalyzeTicketPrompt } from './prompts/analyze-ticket';
 import { registerReviewDiffPrompt } from './prompts/review-diff';
 import { registerAgentTools } from './tools/agent-tools';
 import { registerTddTools } from './tools/tdd-tools';
+import { registerClaudeCodeTools } from './tools/claude-code-tools';
 
 const server = new McpServer({
   name: 'decidr-code',
@@ -44,6 +45,7 @@ registerExportProject(server);
 // Phase 2 tools
 registerAgentTools(server);
 registerTddTools(server);
+registerClaudeCodeTools(server);
 
 // Resources
 registerBoardResource(server);

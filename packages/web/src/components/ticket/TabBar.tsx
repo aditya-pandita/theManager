@@ -1,8 +1,9 @@
 import { Icons } from '../shared/Icons';
 
-type TabId = 'story' | 'diff' | 'reasoning' | 'comments' | 'pipeline' | 'tests' | 'chat' | 'activity';
+type TabId = 'details' | 'story' | 'diff' | 'reasoning' | 'comments' | 'pipeline' | 'tests' | 'chat' | 'activity';
 
 const TABS: Array<{ id: TabId; label: string; icon: React.ReactNode }> = [
+  { id: 'details',   label: 'Details',  icon: <Icons.List /> },
   { id: 'story',     label: 'Story',    icon: <Icons.User /> },
   { id: 'pipeline',  label: 'Pipeline', icon: <Icons.Pipeline /> },
   { id: 'chat',      label: 'Chat',     icon: <Icons.Chat /> },
